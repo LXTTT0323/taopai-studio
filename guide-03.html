@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>桃派 AI · 项目指南 03：用现成的 skill 搭求职工作台</title>
+<meta name="description" content="桃派 AI Builder 社群：免费课程笔记、开源 Skill、入门项目和训练营，带你用 AI 做出能上线、能写进简历的作品。">
+<link rel="icon" href="assets/logo-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F1}
+a{color:#163F35}a:hover{color:#B4572F}
+.tp-nav a:not(.on):hover{background:#F1F0E9;color:#10241E}
+.g-side a:hover{background:#EFEDE4}
+.g-two ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.g-copy:hover{filter:brightness(.95)}
+@media (max-width:900px){.g-grid{grid-template-columns:1fr!important}.g-side{position:static!important}.g-toc{display:flex!important;overflow-x:auto;gap:4px;scrollbar-width:none}.g-toc a{flex:none;white-space:nowrap}.g-others{display:none!important}}
+@media (max-width:600px){.g-table>div{grid-template-columns:1fr!important}}
+/* tp-glass */
+.tp-liquid{position:relative;isolation:isolate;overflow:hidden}
+.tp-liquid::before{content:"";position:absolute;right:-8%;top:-40%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);z-index:-1;pointer-events:none}
+.tp-liquid::after{content:"";position:absolute;left:-6%;bottom:-45%;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 68%);z-index:-1;pointer-events:none}
+.tp-lift:hover,.tp-tile:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 48px rgba(16,36,30,.12)!important}
+/* /tp-glass */
+
+:root{color-scheme:light}
+html,body{background:#F7F6F1}
+*{box-sizing:border-box}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.tp-nav a{white-space:nowrap}
+@media (max-width:980px){
+ header nav{row-gap:12px}
+ .tp-nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ .tp-nav::-webkit-scrollbar{display:none}
+}
+@media (max-width:600px){
+ section,header>div,header>section,footer>div{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+ nav{padding-left:16px!important;padding-right:16px!important}
+ .tp-fab{font-size:0!important;padding:8px!important;gap:0!important}
+ .tp-tile{min-height:136px!important;padding:16px!important}
+}
+</style>
+</head>
+<body>
+
+<div style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; color: #10241E; background: #F7F6F1; line-height: 1.65">
+<header style="background: radial-gradient(circle at 10% 18%, rgba(255,176,143,0.42), transparent 42%), radial-gradient(circle at 82% 8%, rgba(210,238,107,0.45), transparent 40%), radial-gradient(circle at 62% 100%, rgba(255,226,122,0.28), transparent 42%), #F7F6F1">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E2A23"><img src="assets/logo-pine.svg" alt="" style="width: 38px; height: 32px"><b style="font-size: 22px; font-weight: 900">桃派 <span style="color: #E4774F">AI</span></b></a>
+    <div class="tp-nav" style="display: flex; flex-wrap: wrap; gap: 2px; background: #FFFFFF; border: 1px solid rgba(22,63,53,0.08); box-shadow: 0 8px 28px rgba(14,42,35,0.10); border-radius: 999px; padding: 6px; font-size: 15px; font-weight: 900">
+      <a href="index.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">首页</a>
+      <a href="notes.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">课程笔记</a>
+      <a href="skills.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">Skill · Agent 库</a>
+      <a class="on" href="projects.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; background: #10241E; color: #F7F6F1">项目库</a>
+      <a href="camp.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">训练营</a>
+      <a href="community.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">社群 · 关于我们</a>
+    </div>
+    <a href="community.html#join" style="text-decoration: none; background: #10241E; color: #F7F6F1; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 15px">加入社群</a>
+  </nav>
+</header>
+<div style="max-width: 1240px; margin: 0 auto; padding: 4px 24px 0; font-size: 14px; color: #5B6B62"><a href="projects.html" style="text-decoration: none; color: #5B6B62">‹ 项目库</a> <span style="margin: 0 6px; color: #B9B4A6">/</span> 项目指南 03</div>
+<section style="background: #EFEDE4; margin-top: 14px">
+  <div style="max-width: 900px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+    <span style="font-size: 14px; font-weight: 900; color: #B4572F">项目指南 03 · 用现成的 skill</span>
+    <h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 900; line-height: 1.15; color: #0E2A23; letter-spacing: -0.02em">用现成的 skill，搭一个求职工作台</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #3B4A42; max-width: 34em">不用从零写。拿一个别人免费开源的求职 skill，让你自己的 AI 读懂它、装好它，每天帮你找岗位、打分、改简历。最后投不投，你说了算。</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px"><span style="background: #FFFFFF; border: 1px solid #E3E0D5; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #3B4A42"><b style="color: #0E2A23; margin-right: 6px">难度</b>入门+</span><span style="background: #FFFFFF; border: 1px solid #E3E0D5; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #3B4A42"><b style="color: #0E2A23; margin-right: 6px">时间</b>约 2 小时</span><span style="background: #FFFFFF; border: 1px solid #E3E0D5; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #3B4A42"><b style="color: #0E2A23; margin-right: 6px">写代码</b>不用</span><span style="background: #FFFFFF; border: 1px solid #E3E0D5; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #3B4A42"><b style="color: #0E2A23; margin-right: 6px">花费</b>0 元（用你已有的 AI 账号）</span></div>
+    <span style="font-size: 13px; color: #8A958F; font-weight: 700">Patrick × Garrett · 桃派工作室 · 2026 年 12 月</span>
+  </div>
+</section>
+<div class="g-grid" style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 96px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start">
+  <aside class="g-side" style="position: sticky; top: 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+    <nav class="g-toc" aria-label="本篇目录" style="display: flex; flex-direction: column; gap: 2px"><a href="#s0" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">·</span><span>skill 是什么？</span></a><a href="#s1" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">01</span><span>把 skill 拿到电脑上</span></a><a href="#s2" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">02</span><span>让 AI 先读懂它，讲给你听</span></a><a href="#s3" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">03</span><span>把你的资料填进去</span></a><a href="#s4" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">04</span><span>跑第一次，检查结果</span></a><a href="#s5" style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px; color: #10241E; font-size: 14.5px; line-height: 1.45"><span style="font-weight: 900; color: #B4572F">05</span><span>让它每天自己跑一次</span></a></nav>
+    <div class="g-others" style="border-top: 1px solid #E3E0D5; padding-top: 16px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 13px; color: #8A958F; padding: 0 12px 6px">全部项目指南</b><a href="guide-01.html" style="display: block; text-decoration: none; padding: 8px 12px; border-radius: 12px; color: #3B4A42; font-size: 14px">01 · 做一个你们学校的 local 网站</a><a href="guide-02.html" style="display: block; text-decoration: none; padding: 8px 12px; border-radius: 12px; color: #3B4A42; font-size: 14px">02 · 把简历变成你的个人网站</a><span style="display: block; padding: 8px 12px; border-radius: 12px; background: #10241E; color: #F7F6F1; font-size: 14px; font-weight: 900">03 · 用现成的 skill，搭一个求职工作台</span></div>
+    <a class="g-others" href="community.html#join" style="text-decoration: none; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #E3E0D5; border-radius: 16px; padding: 14px 16px; color: #10241E"><b style="font-size: 15px; font-weight: 900">卡住了？进群问 →</b><span style="font-size: 13px; color: #5B6B62">发截图和你说过的话，我们一起看。</span></a>
+  </aside>
+  <main style="min-width: 0; max-width: 800px">
+    <section id="s0" style="scroll-margin-top: 24px; padding: 8px 0 44px; ">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">开始之前</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">1 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">skill 是什么？</h2>
+      <p style="margin: 0 0 22px; font-size: 19px; line-height: 1.75; color: #10241E; font-weight: 500">skill 是别人写好的一套「做事方法」：一个文件夹，里面有说明书、模板和小工具。你的 AI 读了它，就知道这件事该怎么一步一步做。你不用看懂代码，只要会让 AI 读、会问它问题。</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 0 0 8px"><div class="g-two" style="background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 18px; padding: 20px 22px; min-width: 0"><b style="display: block; font-size: 16px; font-weight: 900; color: #0E2A23; margin-bottom: 8px">这次用的 skill</b><div style="font-size: 15.5px; line-height: 1.75; color: #3B4A42">Career Ops：免费开源（MIT 许可证），能找岗位、比较和你的匹配度、按你的真实经历改简历和求职信、记录申请进度。支持 Claude Code 和 Codex。<br><a href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noopener">github.com/career-ops-hq/career-ops ↗</a></div></div><div class="g-two" style="background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 18px; padding: 20px 22px; min-width: 0"><b style="display: block; font-size: 16px; font-weight: 900; color: #0E2A23; margin-bottom: 8px">你需要准备</b><div style="font-size: 15.5px; line-height: 1.75; color: #3B4A42"><ol><li>装好 Codex（免费 ChatGPT 账号就能用）或 Claude Code（需要 Claude Pro）</li><li>你的简历（PDF 或 Word）</li><li>想找的岗位、城市，写在一张纸上就行</li></ol></div></div></div><div style="margin: 4px 0 22px; background: #FFF4CC; border-left: 4px solid #E3B21B; border-radius: 12px; padding: 14px 18px; font-size: 15.5px; line-height: 1.75; color: #3A3220">这份指南不教自动投递。LinkedIn 和 Indeed 的用户条款都禁止用未经授权的工具自动操作，账号可能被限制或封掉。所以我们只让 AI 做三件事：找岗位、打分、写材料草稿。最后由你自己打开雇主官网，检查、提交。</div><h3 style="margin: 34px 0 14px; font-size: 21px; font-weight: 900; color: #0E2A23">卡住了怎么办</h3><div class="g-table" style="margin: 0 0 8px; border-bottom: 1px solid #E6E4DA"><div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid #E6E4DA"><b style="font-size: 15px; font-weight: 900; color: #0E2A23">安装时出现看不懂的报错</b><span style="font-size: 15.5px; line-height: 1.7; color: #3B4A42">整段复制给 AI：「这是什么意思？用最简单的话告诉我，然后帮我修好。」</span></div><div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid #E6E4DA"><b style="font-size: 15px; font-weight: 900; color: #0E2A23">AI 说它需要什么 key 或账号</b><span style="font-size: 15.5px; line-height: 1.7; color: #3B4A42">先停下来问它：「这是必须的吗？不填会怎样？要花钱吗？」不确定就先不填。</span></div><div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid #E6E4DA"><b style="font-size: 15px; font-weight: 900; color: #0E2A23">结果和你想的差很远</b><span style="font-size: 15.5px; line-height: 1.7; color: #3B4A42">多半是第 3 步的资料不够具体。回去补：不想要什么，和想要什么一样重要。</span></div><div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid #E6E4DA"><b style="font-size: 15px; font-weight: 900; color: #0E2A23">还是不行</b><span style="font-size: 15.5px; line-height: 1.7; color: #3B4A42">在桃派群里发截图和你说过的话，我们一起看。</span></div></div>
+    </section><section id="s1" style="scroll-margin-top: 24px; padding: 8px 0 44px; border-top: 1px solid #E6E4DA; padding-top: 44px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">第 1 步 · 约 20 分钟</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">2 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">把 skill 拿到电脑上</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">在「文稿」里建一个文件夹，叫 job-hunt。用 Codex 或 Claude Code 打开这个文件夹，然后把下面这段话发给它。下载、安装都让 AI 来做。</p><div class="g-prompt" style="margin: 6px 0 22px; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: linear-gradient(90deg, rgba(210,238,107,0.55), rgba(255,226,122,0.35)); color: #10241E"><b style="font-size: 14px; font-weight: 900">复制给 AI <span style="color: #B4572F; margin-left: 6px">Prompt 1</span></b><button type="button" class="g-copy" style="border: 0; background: #D2EE6B; color: #0E2A23; font: inherit; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px">复制</button></div><div class="g-ptext" style="padding: 16px 18px; font-size: 15.5px; line-height: 1.85; color: #10241E; white-space: pre-wrap">我想用这个开源求职工具：https://github.com/career-ops-hq/career-ops
+请把它下载到当前文件夹，然后按它 README 里的说明帮我安装。我是零基础：
+- 每次要在终端运行命令前，先用一句话告诉我这条命令做什么
+- 需要我登录、填账号或付钱的地方，先停下来问我
+- 装好后告诉我怎么确认它装成功了</div></div><div style="margin: 8px 0 6px; padding-top: 18px; border-top: 1px dashed #D6D2C4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px; font-weight: 900; color: #B4572F; margin-right: 4px">怎么算完成</b><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 文件夹里有 career-ops</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ AI 说「装好了」并告诉你怎么验证</span></div>
+    </section><section id="s2" style="scroll-margin-top: 24px; padding: 8px 0 44px; border-top: 1px solid #E6E4DA; padding-top: 44px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">第 2 步 · 约 15 分钟</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">3 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">让 AI 先读懂它，讲给你听</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">用别人的工具之前，先弄清楚它会做什么、会碰你的什么东西。这一步只读，不运行。</p><div class="g-prompt" style="margin: 6px 0 22px; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: linear-gradient(90deg, rgba(210,238,107,0.55), rgba(255,226,122,0.35)); color: #10241E"><b style="font-size: 14px; font-weight: 900">复制给 AI <span style="color: #B4572F; margin-left: 6px">Prompt 2</span></b><button type="button" class="g-copy" style="border: 0; background: #D2EE6B; color: #0E2A23; font: inherit; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px">复制</button></div><div class="g-ptext" style="padding: 16px 18px; font-size: 15.5px; line-height: 1.85; color: #10241E; white-space: pre-wrap">请完整读一遍这个工具的 README 和说明文件。先不要运行任何东西。然后用简单的中文告诉我：
+1. 它能帮我做哪几件事，每件事我要怎么说
+2. 它需要我提供什么资料，会存到哪里
+3. 它会不会登录我的账号、替我在网站上点按钮或提交东西
+4. 用它要不要花钱
+5. 我应该注意什么风险</div></div><div style="margin: 8px 0 6px; padding-top: 18px; border-top: 1px dashed #D6D2C4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px; font-weight: 900; color: #B4572F; margin-right: 4px">怎么算完成</b><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 能用一句话说出它是干什么的</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 知道它不会替你提交</span></div>
+    </section><section id="s3" style="scroll-margin-top: 24px; padding: 8px 0 44px; border-top: 1px solid #E6E4DA; padding-top: 44px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">第 3 步 · 约 30 分钟</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">4 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">把你的资料填进去</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">工具好不好用，取决于它对你了解多少。把简历放进 job-hunt 文件夹，再让 AI 采访你，替你填好这个工具需要的设置。</p><div class="g-prompt" style="margin: 6px 0 22px; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: linear-gradient(90deg, rgba(210,238,107,0.55), rgba(255,226,122,0.35)); color: #10241E"><b style="font-size: 14px; font-weight: 900">复制给 AI <span style="color: #B4572F; margin-left: 6px">Prompt 3</span></b><button type="button" class="g-copy" style="border: 0; background: #D2EE6B; color: #0E2A23; font: inherit; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px">复制</button></div><div class="g-ptext" style="padding: 16px 18px; font-size: 15.5px; line-height: 1.85; color: #10241E; white-space: pre-wrap">我的简历在这个文件夹里。请先读简历，再一次问我一个问题，问清楚：
+- 想找的岗位（例如 Product Analyst、Marketing Intern）
+- 城市、能不能远程、需不需要签证担保
+- 什么时候能开始、实习还是全职
+- 绝对不想要的岗位或公司
+问完后，按这个工具的格式把我的资料填好，再念给我听一遍，等我确认。不要编造我没有的经历。</div></div><div style="margin: 8px 0 6px; padding-top: 18px; border-top: 1px dashed #D6D2C4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px; font-weight: 900; color: #B4572F; margin-right: 4px">怎么算完成</b><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 资料填好了</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ AI 念给你的和你说的一样</span></div>
+    </section><section id="s4" style="scroll-margin-top: 24px; padding: 8px 0 44px; border-top: 1px solid #E6E4DA; padding-top: 44px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">第 4 步 · 约 30 分钟</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">5 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">跑第一次，检查结果</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">第一次只要 10 个岗位。重点是检查：它找的岗位对不对，打分有没有道理，改出来的简历有没有乱编。</p><div class="g-prompt" style="margin: 6px 0 22px; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: linear-gradient(90deg, rgba(210,238,107,0.55), rgba(255,226,122,0.35)); color: #10241E"><b style="font-size: 14px; font-weight: 900">复制给 AI <span style="color: #B4572F; margin-left: 6px">Prompt 4</span></b><button type="button" class="g-copy" style="border: 0; background: #D2EE6B; color: #0E2A23; font: inherit; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px">复制</button></div><div class="g-ptext" style="padding: 16px 18px; font-size: 15.5px; line-height: 1.85; color: #10241E; white-space: pre-wrap">用这个工具帮我找 10 个符合我资料的岗位，只用公司官网和公开的招聘页。对每个岗位：
+1. 给匹配度打分（1–5），用一句话说为什么
+2. 列出岗位要求里我还缺的东西
+3. 为最匹配的 2 个，各改一版简历草稿
+最后做一张表：公司、岗位、链接、分数、截止日期、状态（未投）。不要替我提交任何申请。</div></div><ol style="margin: 4px 0 22px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px"><li style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FFE1D3; color: #B4572F; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 16px; line-height: 1.75; color: #2F3D36; padding-top: 2px">把 10 个链接都点开，确认岗位真的存在、还在招。</span></li><li style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FFE1D3; color: #B4572F; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 16px; line-height: 1.75; color: #2F3D36; padding-top: 2px">把简历草稿和原版对照，删掉任何夸大或编造的内容。</span></li><li style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FFE1D3; color: #B4572F; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 16px; line-height: 1.75; color: #2F3D36; padding-top: 2px">想投的，自己去雇主官网提交，回来把表里的状态改成「已投」。</span></li></ol><div style="margin: 8px 0 6px; padding-top: 18px; border-top: 1px dashed #D6D2C4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px; font-weight: 900; color: #B4572F; margin-right: 4px">怎么算完成</b><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 有一张 10 个岗位的表</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 至少投出 1 个</span></div>
+    </section><section id="s5" style="scroll-margin-top: 24px; padding: 8px 0 44px; border-top: 1px solid #E6E4DA; padding-top: 44px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 900; color: #B4572F">第 5 步 · 约 15 分钟</span><span style="font-size: 13px; color: #8A958F; font-weight: 700">6 / 6</span></div>
+      <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; color: #0E2A23; letter-spacing: -0.01em">让它每天自己跑一次</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">「24 小时找工作」的意思是：你睡觉、上课的时候，它在找。每天固定时间跑一次，早上醒来就有一张新表，你只花 15 分钟看、挑、投。</p><div class="g-prompt" style="margin: 6px 0 22px; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: linear-gradient(90deg, rgba(210,238,107,0.55), rgba(255,226,122,0.35)); color: #10241E"><b style="font-size: 14px; font-weight: 900">复制给 AI <span style="color: #B4572F; margin-left: 6px">Prompt 5</span></b><button type="button" class="g-copy" style="border: 0; background: #D2EE6B; color: #0E2A23; font: inherit; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px">复制</button></div><div class="g-ptext" style="padding: 16px 18px; font-size: 15.5px; line-height: 1.85; color: #10241E; white-space: pre-wrap">我想让这个求职流程每天早上 8 点自动跑一次：找新的岗位（不要重复之前表里已有的），打分，把结果加到表里，给我一段 5 行以内的摘要。仍然不要替我提交任何申请。
+请告诉我你所在的这个工具（Codex 或 Claude Code）能不能设定时任务。能的话一步一步帮我设好，并告诉我电脑要满足什么条件（比如必须开着、不能睡眠）；不能的话，告诉我最简单的替代办法。</div></div><div style="margin: 4px 0 22px; background: #FFF4CC; border-left: 4px solid #E3B21B; border-radius: 12px; padding: 14px 18px; font-size: 15.5px; line-height: 1.75; color: #3A3220">电脑要开着。定时任务一般要求电脑开机、联网、没有睡眠。想真正 24 小时不停，可以放在一台一直开着的电脑上，Patrick 用的是家里的一台 Mac mini。</div><div style="margin: 8px 0 6px; padding-top: 18px; border-top: 1px dashed #D6D2C4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><b style="font-size: 14px; font-weight: 900; color: #B4572F; margin-right: 4px">怎么算完成</b><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 第二天早上有新结果</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF6CF; color: #163F35; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">✓ 摘要里没有重复的岗位</span></div><h3 style="margin: 34px 0 14px; font-size: 21px; font-weight: 900; color: #0E2A23">这次你真正学会的</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin: 4px 0 22px"><div style="background: #FFFFFF; border: 1px solid #E6E4DA; border-radius: 16px; padding: 16px 18px; min-width: 0"><b style="display: block; font-size: 16px; font-weight: 900; color: #0E2A23">拿来用</b><span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">很多事已经有人做好了 skill。先找，再动手。</span></div><div style="background: #FFFFFF; border: 1px solid #E6E4DA; border-radius: 16px; padding: 16px 18px; min-width: 0"><b style="display: block; font-size: 16px; font-weight: 900; color: #0E2A23">让 AI 先读</b><span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">用任何工具前，先让 AI 讲清楚它做什么、碰什么。</span></div><div style="background: #FFFFFF; border: 1px solid #E6E4DA; border-radius: 16px; padding: 16px 18px; min-width: 0"><b style="display: block; font-size: 16px; font-weight: 900; color: #0E2A23">人做判断</b><span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">AI 找、AI 写，你来挑、你来投。</span></div></div><p style="margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: #2F3D36">同样的方法可以用在任何 skill 上：拿到它 → 让 AI 读懂 → 填你的资料 → 跑一次检查 → 让它定时跑。</p>
+    </section>
+    <section style="padding: 8px 0 0">
+      <div class="tp-liquid" style="background: radial-gradient(55% 85% at 0% 0%, rgba(255,166,128,0.78), transparent 64%), radial-gradient(50% 80% at 100% 0%, rgba(200,232,90,0.75), transparent 62%), radial-gradient(65% 90% at 78% 112%, rgba(255,218,100,0.72), transparent 64%), #FBF7EE; border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(16,36,30,0.04), 0 22px 56px rgba(16,36,30,0.12); color: #10241E; border-radius: 26px; padding: clamp(26px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 13px; font-weight: 900; color: #B4572F; letter-spacing: .12em">NEXT</span>
+        <b style="font-size: clamp(24px, 2.8vw, 34px); font-weight: 900; line-height: 1.3">找到好用的 skill？分享到桃派群里。</b>
+        <span style="font-size: 16px; line-height: 1.75; color: #4A5A52">求职工作台帮你找机会，作品帮你拿到机会。试试项目指南 02，把简历变成你的个人网站，再把网址放进每一份申请。</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px"><a href="community.html#join" style="text-decoration: none; background: #D2EE6B; color: #0E2A23; padding: 12px 20px; border-radius: 999px; font-weight: 900; font-size: 15px">进群发作品 →</a><a href="guide-02.html" style="text-decoration: none; border: 1.5px solid rgba(16,36,30,0.10); color: #10241E; padding: 11px 20px; border-radius: 999px; font-weight: 900; font-size: 15px">项目指南 02：把简历变成你的个人网站</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer style="border-top: 1px solid rgba(16,36,30,0.08); color: #4A5A52; margin-top: 40px">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px">
+    <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logo-pine.svg" alt="" style="width: 40px; height: 34px"><div><b style="color: #10241E; font-size: 17px">桃派 AI</b><div>成为 AI Builder 的第一步。</div></div></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center"><a href="notes.html" style="color: #10241E; text-decoration: none">课程笔记</a><a href="skills.html" style="color: #10241E; text-decoration: none">Skill · Agent 库</a><a href="projects.html" style="color: #10241E; text-decoration: none">项目库</a><a href="camp.html" style="color: #10241E; text-decoration: none">训练营</a><a href="community.html" style="color: #10241E; text-decoration: none">社群 · 关于我们</a><span>garrettao2004@gmail.com</span></div>
+  </div>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.g-copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var t = btn.closest('.g-prompt').querySelector('.g-ptext').innerText;
+    var done = function(ok){ btn.textContent = ok ? '已复制' : '请手动选中复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); };
+    try { navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); }); } catch (err) { done(false); }
+  });
+});
+</script>
+<a href="community.html#join" class="tp-fab" style="position: fixed; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 50; text-decoration: none; display: flex; align-items: center; gap: 10px; background: #10241E; color: #F7F6F1; padding: 8px 20px 8px 8px; border-radius: 999px; font-weight: 900; font-size: 16px; box-shadow: 0 12px 30px rgba(14,42,35,0.3)"><span style="width: 40px; height: 40px; border-radius: 50%; background: #D2EE6B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>加小助手</a><!-- 桃派小助手对话框：build_site.py 注入到每个页面 -->
+<style>
+#tpw{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;width:360px;max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#F7F6F1;box-shadow:0 24px 70px rgba(14,42,35,.28),0 0 0 1px rgba(22,63,53,.08);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#10241E;transform-origin:bottom right;transition:opacity .2s ease,transform .2s ease}
+#tpw[hidden]{display:none!important}
+#tpw .h{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 18px;background:radial-gradient(80% 140% at 0% 0%,rgba(255,176,143,.55),transparent 60%),radial-gradient(70% 140% at 100% 0%,rgba(210,238,107,.6),transparent 60%),#FBFAF6;color:#10241E;border-bottom:1px solid rgba(16,36,30,.06)}
+#tpw .av{position:relative;width:44px;height:44px;border-radius:50%;background:#D2EE6B;color:#0E2A23;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex:none}
+#tpw .av i{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#3BC46B;border:2px solid #FFFFFF}
+#tpw .h b{display:block;font-size:17px;font-weight:900;line-height:1.3}
+#tpw .h small{display:block;font-size:12.5px;color:#4A5A52;font-weight:700}
+#tpw .x{margin-left:auto;background:none;border:0;color:#10241E;font:inherit;font-size:14px;font-weight:900;cursor:pointer;padding:8px 6px;min-height:40px}
+#tpw .b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#tpw .m{background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:14px 16px;font-size:15px;line-height:1.65;box-shadow:0 1px 0 rgba(22,63,53,.06);max-width:92%}
+#tpw .m p{margin:0 0 8px}#tpw .m p:last-child{margin:0}
+#tpw .m mark{background:#FFE1D3;color:#B4572F;font-weight:900;padding:1px 6px;border-radius:6px}
+#tpw .qr{align-self:flex-start;background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:14px;text-align:center;box-shadow:0 1px 0 rgba(22,63,53,.06)}
+#tpw .qr img{display:block;width:168px;height:168px;object-fit:contain;border-radius:10px}
+#tpw .qr span{display:block;margin-top:8px;font-size:13px;font-weight:900;color:#3B4A42}
+#tpw .me{align-self:flex-end;background:#10241E;color:#F7F6F1;border-radius:18px 4px 18px 18px;padding:10px 14px;font-size:15px;max-width:85%;overflow-wrap:anywhere}
+#tpw .f{border-top:1px solid #E6E4DA;background:#FFFFFF;padding:10px 12px 12px}
+#tpw .f form{display:flex;gap:8px;align-items:center}
+#tpw .f input{flex:1;min-width:0;border:1px solid #E3E0D5;background:#F7F6F1;border-radius:999px;padding:0 16px;height:46px;font:inherit;font-size:15px;color:#10241E;outline:none}
+#tpw .f input:focus{border-color:#10241E}
+#tpw .f button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#10241E;color:#F7F6F1;font-size:18px;cursor:pointer}
+#tpw .f button:disabled{opacity:.4;cursor:default}
+#tpw .f small{display:block;margin:8px 4px 0;font-size:12px;color:#5B6B62}
+@media (max-width:560px){#tpw{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 110px)}}
+</style>
+<div id="tpw" hidden role="dialog" aria-label="桃派小助手">
+  <div class="h"><span class="av">桃<i></i></span><div><b>桃派小助手</b><small>扫码加微信，当天拉你进群</small></div><button class="x" type="button" data-tpw-close>收起 ✕</button></div>
+  <div class="b" id="tpw-log">
+    <div class="m"><p>你好，这里是桃派小助手。</p><p>1. 扫码加微信，备注<mark>「桃派」</mark>，当天拉你进社群。</p><p>2. 想领工作台、入群送个人网站、问训练营，加上之后直接说就行。</p></div>
+    <div class="qr"><a href="assets/wechat-qr.jpg" target="_blank" rel="noopener"><img src="assets/wechat-qr.jpg" alt="桃派小助手微信二维码"></a><span>点图片可放大 · 备注：桃派</span></div>
+  </div>
+  </div>
+<script>
+(function(){
+  var ENDPOINT="__ENDPOINT__", KEY="__KEY__";
+  var w=document.getElementById('tpw'), log=document.getElementById('tpw-log'), f=document.getElementById('tpw-form'), inp=document.getElementById('tpw-in');
+  function open(e){ if(e) e.preventDefault(); w.hidden=false; if(inp) setTimeout(function(){inp.focus()},50); }
+  function close(){ w.hidden=true; }
+  document.querySelectorAll('.tp-fab').forEach(function(a){ a.addEventListener('click', function(e){ w.hidden ? open(e) : (e.preventDefault(), close()); }); });
+  w.querySelector('[data-tpw-close]').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  function bubble(cls, text){ var d=document.createElement('div'); d.className=cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+  if(f) f.addEventListener('submit', function(e){
+    e.preventDefault(); var t=inp.value.trim(); if(!t) return;
+    bubble('me', t); inp.value=''; var btn=f.querySelector('button'); btn.disabled=true;
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Prefer':'return=minimal'},body:JSON.stringify({message:t,page:location.pathname.split('/').pop()||'index.html'})})
+      .then(function(r){ if(!r.ok) throw 0; bubble('m','收到了，我们会尽快加你。着急的话也可以直接扫码。'); })
+      .catch(function(){ bubble('m','没发出去，网络好像有点问题。可以再试一次，或者直接扫码加小助手。'); })
+      .finally(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>

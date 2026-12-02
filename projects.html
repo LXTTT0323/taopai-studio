@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>桃派 AI · 项目库</title>
+<meta name="description" content="桃派 AI Builder 社群：免费课程笔记、开源 Skill、入门项目和训练营，带你用 AI 做出能上线、能写进简历的作品。">
+<link rel="icon" href="assets/logo-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F1}
+a{color:#163F35}a:hover{color:#B4572F}
+.tp-nav a:not(.on):hover{background:#F1F0E9;color:#10241E}
+/* tp-glass */
+.tp-liquid{position:relative;isolation:isolate;overflow:hidden}
+.tp-liquid::before{content:"";position:absolute;right:-8%;top:-40%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);z-index:-1;pointer-events:none}
+.tp-liquid::after{content:"";position:absolute;left:-6%;bottom:-45%;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 68%);z-index:-1;pointer-events:none}
+.tp-lift:hover,.tp-tile:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 48px rgba(16,36,30,.12)!important}
+/* /tp-glass */
+
+:root{color-scheme:light}
+html,body{background:#F7F6F1}
+*{box-sizing:border-box}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.tp-nav a{white-space:nowrap}
+@media (max-width:980px){
+ header nav{row-gap:12px}
+ .tp-nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+ .tp-nav::-webkit-scrollbar{display:none}
+}
+@media (max-width:600px){
+ section,header>div,header>section,footer>div{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+ nav{padding-left:16px!important;padding-right:16px!important}
+ .tp-fab{font-size:0!important;padding:8px!important;gap:0!important}
+ .tp-tile{min-height:136px!important;padding:16px!important}
+}
+</style>
+</head>
+<body>
+
+<div style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; color: #1D201A; background: #F7F6F1; line-height: 1.65">
+
+<header style="background: radial-gradient(circle at 10% 18%, rgba(255,176,143,0.42), transparent 42%), radial-gradient(circle at 82% 8%, rgba(210,238,107,0.45), transparent 40%), radial-gradient(circle at 62% 100%, rgba(255,226,122,0.28), transparent 42%), #F7F6F1">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E2A23"><img src="assets/logo-pine.svg" alt="" style="width: 38px; height: 32px"><b style="font-size: 22px; font-weight: 900">桃派 <span style="color: #E4774F">AI</span></b></a>
+    <div class="tp-nav" style="display: flex; flex-wrap: wrap; gap: 2px; background: #FFFFFF; border: 1px solid rgba(22,63,53,0.08); box-shadow: 0 8px 28px rgba(14,42,35,0.10); border-radius: 999px; padding: 6px; font-size: 15px; font-weight: 900">
+      <a href="index.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">首页</a>
+      <a href="notes.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">课程笔记</a>
+      <a href="skills.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">Skill · Agent 库</a>
+      <a class="on" href="projects.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; background: #10241E; color: #F7F6F1">项目库</a>
+      <a href="camp.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">训练营</a>
+      <a href="community.html" style="text-decoration: none; padding: 9px 18px; border-radius: 999px; color: #10241E">社群 · 关于我们</a>
+    </div>
+    <a href="community.html#join" style="text-decoration: none; background: #10241E; color: #F7F6F1; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 15px">加入社群</a>
+  </nav>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; align-items: end">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 14px; font-weight: 700; color: #B4572F">项目库</span>
+      <h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 900; color: #0E2A23; line-height: 1.12">不知道做什么？<br>从这里挑一个。</h1>
+      <p style="margin: 0; font-size: 18px; color: #3B4A42; max-width: 30em">入门项目免费，照着步骤就能做完；进阶项目更完整、更接近真实需求，需要先跟我们聊聊。</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <a href="#starter" style="text-decoration: none; background: linear-gradient(160deg, rgba(210,238,107,0.50) 0%, rgba(255,255,255,0.96) 62%); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); color: #163F35; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 22px; font-weight: 900">入门项目</b><span style="font-size: 14px">免费上手 · 3 份手把手文档</span></a>
+      <a href="#advanced" style="text-decoration: none; background: linear-gradient(160deg, rgba(255,176,143,0.50) 0%, rgba(255,255,255,0.96) 62%); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); color: #163F35; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 22px; font-weight: 900">进阶项目</b><span style="font-size: 14px">联系我们 · 一起定</span></a>
+    </div>
+  </div>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 8px">
+  <span style="font-size: 15px; font-weight: 900; color: #B4572F">项目指南 · 手把手文档</span>
+  <h2 style="margin: 6px 0 24px; font-size: clamp(28px, 3.2vw, 42px); font-weight: 900; color: #0E2A23; line-height: 1.2">先从这三份文档开始，每份 5 步。</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+        <a href="guide-01.html" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+          <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/cover-school.jpg" alt="做一个你们学校的 local 网站 做好之后的示例" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">做好之后长这样</span></div>
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: #FFB08F; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">项目指南 01 · 推荐先做</span>
+            <b style="font-size: 20px; font-weight: 900; line-height: 1.35">做一个你们学校的 local 网站</b>
+            <span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">找一个同学每周都会遇到的小麻烦，做个网站解决它，发到学校群里。</span>
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #5B6B62">5 步 · 约 3 小时 · 不用写代码</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span>
+          </div>
+        </a><a href="guide-02.html" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+          <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/p-site-card.jpg" alt="把简历变成你的个人网站 做好之后的示例" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">做好之后长这样</span></div>
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: #D2EE6B; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">项目指南 02</span>
+            <b style="font-size: 20px; font-weight: 900; line-height: 1.35">把简历变成你的个人网站</b>
+            <span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">让 AI 先采访你，再做出一个能放进简历和 LinkedIn 的网站。</span>
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #5B6B62">5 步 · 约 2 小时 · 不用写代码</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span>
+          </div>
+        </a><a href="guide-03.html" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+          <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/resume.jpg" alt="用现成的 skill，搭一个求职工作台 做好之后的示例" style="width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">做好之后长这样</span></div>
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <span style="align-self: flex-start; background: #FFE27A; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">项目指南 03</span>
+            <b style="font-size: 20px; font-weight: 900; line-height: 1.35">用现成的 skill，搭一个求职工作台</b>
+            <span style="font-size: 14.5px; color: #5B6B62; line-height: 1.6">装好开源求职 skill，每天帮你找岗位、打分、改简历，投不投你说了算。</span>
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #5B6B62">5 步 · 约 2 小时 · 不用写代码</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span>
+          </div>
+        </a>
+      </div>
+</section>
+
+
+<!-- 入门项目 -->
+<section id="starter" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px">
+    <h2 style="margin: 0; font-size: 36px; font-weight: 900; color: #163F35">入门项目 · 免费上手</h2>
+    <span style="font-size: 15px; color: #5B6B62">每个都附参考作品，点「领取项目文档」就能开始</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
+<a href="guide-01.html" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/g-market.jpg" alt="做一个你们学校的 local 网站" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">参考作品</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #FFB08F; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">推荐先做</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">做一个你们学校的 local 网站</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">二手、转租、拼车、找搭子，先解决你们学校的一个真问题。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个同学真的在用、能写进简历的网站。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：UVA Marketplace</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+<a href="community.html#join" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/m-kb.jpg" alt="搭一个自己的 AI 知识库" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">示意图</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #D2EE6B; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">入门</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">搭一个自己的 AI 知识库</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">所有 AI 共用一份记忆，收藏自动整理、持续更新。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个越用越懂你的知识库。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：Garrett 的审美库</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+<a href="community.html#join" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/m-couple.jpg" alt="做一个情侣点餐网页" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">示意图</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #D2EE6B; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">不用写代码</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">做一个情侣点餐网页</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">今天吃什么，点给 TA；属于两个人的小浪漫。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个能发给 TA 的网页。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：小红书上很火的情侣点菜</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+<a href="community.html#join" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/m-bead.jpg" alt="图片一键转拼豆图纸" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">示意图</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #FFE27A; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">入门 +</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">图片一键转拼豆图纸</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">上传任意图片，生成拼豆图纸和用料清单。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个朋友会拿来用的小工具。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：小红书「未来设计师KiK」</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+<a href="community.html#join" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/g-pawly2.jpg" alt="旧手机变宠物摄像头" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">参考作品</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #FFE27A; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">入门 +</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">旧手机变宠物摄像头</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">家里闲置的旧手机，看到小狗就提醒你。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个会认出你家宠物的 AI 应用。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：Pawly</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+<a href="guide-02.html" class="tp-ep" style="text-decoration: none; color: #10241E; background: linear-gradient(160deg, rgba(255,255,255,0.97), rgba(255,255,255,0.86)); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(16,36,30,0.04), 0 16px 40px rgba(16,36,30,0.10); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F1F0E9"><img src="assets/p-site.jpg" alt="一个能走进去的个人网站" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"><span style="position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,0.88); color: #10241E; border: 1px solid rgba(16,36,30,0.08); font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px">参考作品</span></div><div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; background: #D2EE6B; color: #0E2A23; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px">入门</span><b style="font-size: 20px; font-weight: 900; line-height: 1.35">一个能走进去的个人网站</b><span style="font-size: 14.5px; color: #3B4A42; line-height: 1.6">把简历丢给 AI，做成能逛、能发给别人的网站。</span><span style="font-size: 13.5px; color: #5B6B62; line-height: 1.6">做完你会有：一个能放进简历的个人链接。</span><span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEAE1"><span style="font-size: 13px; font-weight: 700; color: #B4572F; min-width: 0">参考：Patrick 的个人网站</span><span style="background: #10241E; color: #F7F6F1; font-size: 13px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap">领取项目文档 →</span></span></div></a>
+    <div style="background: transparent; border: 1.5px dashed #C9C6B8; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
+      <b style="font-size: 20px; font-weight: 900; color: #163F35">有自己的想法？</b>
+      <span style="font-size: 15px; color: #5B6B62">进社群说一句你想做什么，我们帮你判断从哪开始。</span>
+      <a href="community.html#join" style="font-weight: 700; font-size: 14px">去社群 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 进阶项目 -->
+<section id="advanced" style="background: transparent; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 8px">
+  <div class="tp-liquid" style="max-width: 1240px; margin: 24px auto; padding: clamp(36px, 5vw, 64px) clamp(22px, 4vw, 52px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: start; background: radial-gradient(55% 85% at 0% 0%, rgba(255,166,128,0.78), transparent 64%), radial-gradient(50% 80% at 100% 0%, rgba(200,232,90,0.75), transparent 62%), radial-gradient(65% 90% at 78% 112%, rgba(255,218,100,0.72), transparent 64%), #FBF7EE; border: 1px solid rgba(16,36,30,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(16,36,30,0.04), 0 22px 56px rgba(16,36,30,0.12); border-radius: 32px">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <span style="font-size: 14px; font-weight: 700; color: #B4572F">进阶项目 · 联系我们</span>
+      <h2 style="margin: 0; font-size: clamp(34px, 4vw, 52px); font-weight: 900; line-height: 1.15">做完入门，<br>来做个更大的。</h2>
+      <p style="margin: 0; color: #4A5A52; font-size: 17px">进阶项目更完整，也更接近真实工作。每个人适合的不一样，所以先跟我们聊聊你的背景和方向，我们帮你配。</p>
+      <div style="display: flex; flex-direction: column; gap: 0; margin-top: 6px">
+        <div style="padding: 16px 0; border-top: 1px solid rgba(16,36,30,0.10)"><b style="font-size: 18px; color: #B4572F">真实需求项目</b><div style="color: #4A5A52; font-size: 15px">来自合作方和创业公司的真实需求，做出来有人用。</div></div>
+        <div style="padding: 16px 0; border-top: 1px solid rgba(16,36,30,0.10)"><b style="font-size: 18px; color: #B4572F">组队参赛</b><div style="color: #4A5A52; font-size: 15px">帮你配队友，一起准备 hackathon。</div></div>
+        <div style="padding: 16px 0; border-top: 1px solid rgba(16,36,30,0.10); border-bottom: 1px solid rgba(16,36,30,0.10)"><b style="font-size: 18px; color: #B4572F">做你自己的大项目</b><div style="color: #4A5A52; font-size: 15px">你有一个想认真做的想法，我们一对一陪你做深、做完。</div></div>
+      </div>
+    </div>
+    <div style="background: #F7F6F1; color: #1D201A; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+      <b style="font-size: 22px; font-weight: 900; color: #163F35">聊聊进阶项目</b>
+      <span style="font-size: 15px; color: #3B4A42">加小助手微信，备注「进阶」，告诉我们这几件事：</span>
+      <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #10241E"><li>怎么称呼你，学校和专业</li><li>做过什么（入门项目、作品链接都可以）</li><li>想做什么方向</li></ol>
+      <a href="community.html#join" style="text-decoration: none; text-align: center; font-weight: 900; background: #10241E; color: #F7F6F1; padding: 14px; border-radius: 999px">加小助手聊聊 →</a>
+    </div>
+  </div>
+</section>
+<footer style="border-top: 1px solid rgba(16,36,30,0.08); color: #4A5A52; margin-top: 40px">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px">
+    <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logo-pine.svg" alt="" style="width: 40px; height: 34px"><div><b style="color: #10241E; font-size: 17px">桃派 AI</b><div>成为 AI Builder 的第一步。</div></div></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center"><a href="notes.html" style="color: #10241E; text-decoration: none">课程笔记</a><a href="skills.html" style="color: #10241E; text-decoration: none">Skill · Agent 库</a><a href="projects.html" style="color: #10241E; text-decoration: none">项目库</a><a href="camp.html" style="color: #10241E; text-decoration: none">训练营</a><a href="community.html" style="color: #10241E; text-decoration: none">社群 · 关于我们</a><span>garrettao2004@gmail.com</span></div>
+  </div>
+</footer>
+</div>
+<a href="community.html#join" class="tp-fab" style="position: fixed; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 50; text-decoration: none; display: flex; align-items: center; gap: 10px; background: #10241E; color: #F7F6F1; padding: 8px 20px 8px 8px; border-radius: 999px; font-weight: 900; font-size: 16px; box-shadow: 0 12px 30px rgba(14,42,35,0.3)"><span style="width: 40px; height: 40px; border-radius: 50%; background: #D2EE6B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>加小助手</a><!-- 桃派小助手对话框：build_site.py 注入到每个页面 -->
+<style>
+#tpw{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;width:360px;max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#F7F6F1;box-shadow:0 24px 70px rgba(14,42,35,.28),0 0 0 1px rgba(22,63,53,.08);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#10241E;transform-origin:bottom right;transition:opacity .2s ease,transform .2s ease}
+#tpw[hidden]{display:none!important}
+#tpw .h{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 18px;background:radial-gradient(80% 140% at 0% 0%,rgba(255,176,143,.55),transparent 60%),radial-gradient(70% 140% at 100% 0%,rgba(210,238,107,.6),transparent 60%),#FBFAF6;color:#10241E;border-bottom:1px solid rgba(16,36,30,.06)}
+#tpw .av{position:relative;width:44px;height:44px;border-radius:50%;background:#D2EE6B;color:#0E2A23;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex:none}
+#tpw .av i{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#3BC46B;border:2px solid #FFFFFF}
+#tpw .h b{display:block;font-size:17px;font-weight:900;line-height:1.3}
+#tpw .h small{display:block;font-size:12.5px;color:#4A5A52;font-weight:700}
+#tpw .x{margin-left:auto;background:none;border:0;color:#10241E;font:inherit;font-size:14px;font-weight:900;cursor:pointer;padding:8px 6px;min-height:40px}
+#tpw .b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#tpw .m{background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:14px 16px;font-size:15px;line-height:1.65;box-shadow:0 1px 0 rgba(22,63,53,.06);max-width:92%}
+#tpw .m p{margin:0 0 8px}#tpw .m p:last-child{margin:0}
+#tpw .m mark{background:#FFE1D3;color:#B4572F;font-weight:900;padding:1px 6px;border-radius:6px}
+#tpw .qr{align-self:flex-start;background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:14px;text-align:center;box-shadow:0 1px 0 rgba(22,63,53,.06)}
+#tpw .qr img{display:block;width:168px;height:168px;object-fit:contain;border-radius:10px}
+#tpw .qr span{display:block;margin-top:8px;font-size:13px;font-weight:900;color:#3B4A42}
+#tpw .me{align-self:flex-end;background:#10241E;color:#F7F6F1;border-radius:18px 4px 18px 18px;padding:10px 14px;font-size:15px;max-width:85%;overflow-wrap:anywhere}
+#tpw .f{border-top:1px solid #E6E4DA;background:#FFFFFF;padding:10px 12px 12px}
+#tpw .f form{display:flex;gap:8px;align-items:center}
+#tpw .f input{flex:1;min-width:0;border:1px solid #E3E0D5;background:#F7F6F1;border-radius:999px;padding:0 16px;height:46px;font:inherit;font-size:15px;color:#10241E;outline:none}
+#tpw .f input:focus{border-color:#10241E}
+#tpw .f button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#10241E;color:#F7F6F1;font-size:18px;cursor:pointer}
+#tpw .f button:disabled{opacity:.4;cursor:default}
+#tpw .f small{display:block;margin:8px 4px 0;font-size:12px;color:#5B6B62}
+@media (max-width:560px){#tpw{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 110px)}}
+</style>
+<div id="tpw" hidden role="dialog" aria-label="桃派小助手">
+  <div class="h"><span class="av">桃<i></i></span><div><b>桃派小助手</b><small>扫码加微信，当天拉你进群</small></div><button class="x" type="button" data-tpw-close>收起 ✕</button></div>
+  <div class="b" id="tpw-log">
+    <div class="m"><p>你好，这里是桃派小助手。</p><p>1. 扫码加微信，备注<mark>「桃派」</mark>，当天拉你进社群。</p><p>2. 想领工作台、入群送个人网站、问训练营，加上之后直接说就行。</p></div>
+    <div class="qr"><a href="assets/wechat-qr.jpg" target="_blank" rel="noopener"><img src="assets/wechat-qr.jpg" alt="桃派小助手微信二维码"></a><span>点图片可放大 · 备注：桃派</span></div>
+  </div>
+  </div>
+<script>
+(function(){
+  var ENDPOINT="__ENDPOINT__", KEY="__KEY__";
+  var w=document.getElementById('tpw'), log=document.getElementById('tpw-log'), f=document.getElementById('tpw-form'), inp=document.getElementById('tpw-in');
+  function open(e){ if(e) e.preventDefault(); w.hidden=false; if(inp) setTimeout(function(){inp.focus()},50); }
+  function close(){ w.hidden=true; }
+  document.querySelectorAll('.tp-fab').forEach(function(a){ a.addEventListener('click', function(e){ w.hidden ? open(e) : (e.preventDefault(), close()); }); });
+  w.querySelector('[data-tpw-close]').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  function bubble(cls, text){ var d=document.createElement('div'); d.className=cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+  if(f) f.addEventListener('submit', function(e){
+    e.preventDefault(); var t=inp.value.trim(); if(!t) return;
+    bubble('me', t); inp.value=''; var btn=f.querySelector('button'); btn.disabled=true;
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Prefer':'return=minimal'},body:JSON.stringify({message:t,page:location.pathname.split('/').pop()||'index.html'})})
+      .then(function(r){ if(!r.ok) throw 0; bubble('m','收到了，我们会尽快加你。着急的话也可以直接扫码。'); })
+      .catch(function(){ bubble('m','没发出去，网络好像有点问题。可以再试一次，或者直接扫码加小助手。'); })
+      .finally(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
